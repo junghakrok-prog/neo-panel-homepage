@@ -3,7 +3,7 @@
   --paper:#f4f3ef; --card:#ffffff; --line:#e1dfd8; --line-2:#d3d0c7;
   --text:#141a1f; --muted:#5c6166; --on-dark:#eef1f3; --on-dark-muted:#a8b0b7;
   /* 주황 계열은 공통 값(assets/neo-tokens.css = 앱 docs/디자인/neo-tokens.css 사본)에서만 — 글씨·바탕은 홈페이지에 다크 모드가 없어 이 파일 값 유지 */
-  --orange:var(--neo-primary); --orange-deep:#d35400; --orange-text:var(--neo-primary-ink); --action:var(--neo-primary); --action-deep:#d35400;
+  --orange:var(--neo-primary); --orange-deep:var(--neo-primary-deep); --orange-text:var(--neo-primary-ink); --action:var(--neo-primary); --action-deep:var(--neo-primary-deep);
   --blue-text:#1f4e8c; --red-text:#c62828;
   --sky:#e6f1fa; --sky-2:#f1f7fc; --ivory:#fbf8f2; --warm:#fff4e6; --tint:#f2f6f9;
   --r:14px; --r-lg:20px;
