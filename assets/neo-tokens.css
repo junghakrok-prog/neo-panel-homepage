@@ -1,0 +1,55 @@
+/* 네오 공통 디자인 값 — 다섯 프로그램(판넬견적3D·네오메신저·견적판·네오팩스·대시보드)이 이 값만 쓴다.
+   사장님 2026-11-30 "네오 주황으로 통일해". 근거 = docs/디자인/디자인-헌법.md 제1조.
+   값을 바꾸려면 헌법을 먼저 고친다. 프로그램 안에서 따로 색을 적지 않는다. */
+:root{
+  /* 주 행동 1개 + 선택된 것 — 앱이 이미 51곳에 쓰는 네오 주황 */
+  --neo-primary:#e67e22;
+  --neo-primary-hover:#cf6d16;
+  --neo-primary-soft:#fdf0e3;   /* 선택된 칸 바탕 */
+  --neo-primary-ink:#b45309;    /* 흰 바탕 위 주황 '글씨'(오늘 날짜·강조어) — #e67e22 글씨는 대비 2.9 라 읽기 기준 미달, 이 값은 5.0 (메신저 요청 11-30) */
+  --neo-on-primary:#ffffff;    /* 사장님 2026-11-30 "c로 하되 … 주황색이 들어간 곳에 글자는 흰색으로" — 주황 위 글씨는 흰색 */
+  --neo-primary-grad:linear-gradient(135deg,#e67e22 0%,#d35400 100%); /* 주 버튼 바탕 — 아래쪽 짙은 주황이 흰 글씨 대비를 올린다(손님 앱과 같은 값) */
+  --neo-on-primary-shadow:0 1px 1px rgba(120,50,0,.35); /* 흰 글씨 가독 보강(아주 옅게) */
+  /* 글씨·머리띠·뼈대 — 앱 theme_color */
+  --neo-ink:#1a1f2e;
+  --neo-ink-2:#4a5162;          /* 본문 보조 */
+  --neo-ink-3:#7a8090;          /* 보조 글씨 */
+  /* 상태색 — 뜻이 있을 때만 */
+  --neo-done:#2e8b57;           /* 완료·정상 */
+  --neo-done-soft:#e6f4ec;
+  --neo-check:#f5c400;          /* 사람이 확인해야 할 것(노란 칸) */
+  --neo-check-soft:#fff6cc;
+  --neo-danger:#d64541;         /* 위험·되돌릴 수 없음·오류만 */
+  --neo-danger-soft:#fdeceb;
+  /* 나머지 전부 */
+  --neo-gray:#9aa0ab;
+  --neo-line:#e4e6ea;
+  --neo-bg:#f6f5f2;             /* 따뜻한 밝은 회색 바탕 */
+  --neo-surface:#ffffff;
+  /* 모양 1종씩 */
+  --neo-radius:10px;
+  --neo-shadow:0 1px 3px rgba(26,31,46,.08);
+  /* 글씨 3단계(최소 26px 원칙: 사장님 상시 지시 — 화면 밀도 높은 직원 PC 표는 프로그램별 근거표로 예외 기록) */
+  --neo-fs-title:32px;
+  --neo-fs-body:26px;
+  --neo-fs-sub:26px;
+}
+/* 어두운 화면(다크 모드) — 같은 뜻, 밝기만 바꾼다 (메신저 다크 모드 요청 11-30) */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --neo-primary:#ef8a32; --neo-primary-hover:#f59a48; --neo-primary-ink:#f5a35a; --neo-primary-soft:#3a2614; --neo-on-primary:#ffffff;
+    --neo-ink:#eef0f4; --neo-ink-2:#c3c8d2; --neo-ink-3:#8f96a3;
+    --neo-done:#4cbf7d; --neo-done-soft:#173326; --neo-check:#f5c400; --neo-check-soft:#3a3210;
+    --neo-danger:#ef6b67; --neo-danger-soft:#3a1716;
+    --neo-gray:#7b8290; --neo-line:#2c313c; --neo-bg:#14171d; --neo-surface:#1c2028;
+    --neo-shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --neo-primary:#ef8a32; --neo-primary-hover:#f59a48; --neo-primary-ink:#f5a35a; --neo-primary-soft:#3a2614; --neo-on-primary:#ffffff;
+  --neo-ink:#eef0f4; --neo-ink-2:#c3c8d2; --neo-ink-3:#8f96a3;
+  --neo-done:#4cbf7d; --neo-done-soft:#173326; --neo-check:#f5c400; --neo-check-soft:#3a3210;
+  --neo-danger:#ef6b67; --neo-danger-soft:#3a1716;
+  --neo-gray:#7b8290; --neo-line:#2c313c; --neo-bg:#14171d; --neo-surface:#1c2028;
+  --neo-shadow:0 1px 3px rgba(0,0,0,.4);
+}

@@ -17,7 +17,7 @@
 .quote-caption{font-size:16px;line-height:1.75;color:#4b5d6c;margin-top:14px}
 .quote-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
 .quote-card{background:white;border:1px solid #d7e0e8;border-radius:20px;padding:30px;min-width:0;box-shadow:0 8px 24px #173f6010}
-.quote-card-main{border:2px solid #c65000}
+.quote-card-main{border:2px solid var(--neo-primary)}
 .quote-card h2,.quote-call h2,.quote-guide h2,.quote-self h2{font-size:25px;line-height:1.5;letter-spacing:-.025em;margin:8px 0 12px}
 .quote-card p{line-height:1.8;font-size:18px}
 .quote-action{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;margin-top:16px;padding:12px 16px;box-sizing:border-box;font-size:20px;text-align:center;white-space:normal;line-height:1.5}

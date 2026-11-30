@@ -160,7 +160,7 @@
     '.a2hs .x{background:none;border:0;color:#fff;opacity:.8;font-size:26px;min-width:44px;min-height:44px;cursor:pointer}' +
     '.a2hs .tip{max-width:1180px;margin:0 auto;padding:0 16px 12px;font-size:16px;line-height:1.6}' +
     '.a2hs .tip b{color:#ffb36b}' +
-    '@media (max-width:600px){.a2hs .in{padding:6px 12px}.a2hs .tx span{display:none}.a2hs .ic{width:30px;height:30px}.a2hs .go{min-height:44px;padding:0 14px}}';
+    '@media (max-width:600px),(max-height:500px){.a2hs .in{padding:6px 12px}.a2hs .tx span{display:none}.a2hs .ic{width:30px;height:30px}.a2hs .go{min-height:44px;padding:0 14px}}';
   document.head.appendChild(css);
   var bar = document.createElement('div');
   bar.className = 'a2hs'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', mobile ? '홈 화면에 추가' : '즐겨찾기 추가');
@@ -228,5 +228,6 @@
 (function () {
   var dock = document.querySelector('.dock'), hero = document.querySelector('.hero-cta, .dq-hero-cta');
   if (!dock || !hero || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (es) { dock.classList.toggle('is-off', es[0].isIntersecting); }).observe(hero);
+  // 큰 버튼이 보이거나 아직 아래쪽(가로로 든 폰의 첫 화면)에 있으면 숨김 — 위로 지나간 뒤에만 띠를 올린다
+  new IntersectionObserver(function (es) { var e = es[0]; dock.classList.toggle('is-off', e.isIntersecting || e.boundingClientRect.top > 0); }).observe(hero);
 })();
