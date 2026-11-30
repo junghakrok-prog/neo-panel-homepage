@@ -2,7 +2,7 @@
   --ink:#141a1f; --ink-2:#1b232a; --ink-3:#26313a;
   --paper:#f4f3ef; --card:#ffffff; --line:#e1dfd8; --line-2:#d3d0c7;
   --text:#141a1f; --muted:#5c6166; --on-dark:#eef1f3; --on-dark-muted:#a8b0b7;
-  --orange:#e67e22; --orange-deep:#d35400; --orange-text:#b64a00; --action:#c65000; --action-deep:#b64a00;
+  --orange:#e67e22; --orange-deep:#d35400; --orange-text:#b64a00; --action:#e67e22; --action-deep:#d35400;
   --blue-text:#1f4e8c; --red-text:#c62828;
   --sky:#e6f1fa; --sky-2:#f1f7fc; --ivory:#fbf8f2; --warm:#fff4e6; --tint:#f2f6f9;
   --r:14px; --r-lg:20px;
@@ -33,7 +33,7 @@ figure{margin:0}
 .tag-src{display:inline-block;font-size:15px;font-weight:700;color:var(--muted);background:#ecebe6;border-radius:6px;padding:3px 8px;letter-spacing:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:12px;font-weight:700;font-size:17px;text-decoration:none;border:1.5px solid transparent;transition:transform .15s ease,background .15s ease,border-color .15s ease;white-space:nowrap;cursor:pointer;font-family:inherit}
 .btn:active{transform:translateY(1px)}
-.btn-primary{background:linear-gradient(180deg,var(--action),var(--action-deep));color:#fff;box-shadow:0 6px 18px rgba(211,84,0,.26)}
+.btn-primary{background:linear-gradient(135deg,var(--action) 0%,var(--action-deep) 100%);color:#fff;text-shadow:0 1px 1px rgba(120,50,0,.35);box-shadow:0 6px 18px rgba(211,84,0,.26)}
 .btn-primary:hover{background:var(--action-deep)}
 .btn-ghost{border-color:var(--line-2);color:var(--ink);background:rgba(255,255,255,.88)}
 .btn-ghost:hover{border-color:var(--ink);background:#fff}
@@ -967,7 +967,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .product-cta-actions a{flex-wrap:wrap}
 .product-cta-call{background:#172832;color:#fff}
 .product-cta-kakao{background:#fee500;color:#251d00;border-color:#d9c600!important}
-.product-cta-web{background:var(--action);color:#fff}
+.product-cta-web{background:linear-gradient(135deg,var(--action) 0%,var(--action-deep) 100%);color:#fff;text-shadow:0 1px 1px rgba(120,50,0,.35)}
 .product-cta-actions a:hover,.product-sticky-bar a:hover{filter:brightness(.94)}
 .product-cta-actions a:focus-visible,.product-sticky-bar a:focus-visible{outline:3px solid #1f4e8c;outline-offset:3px}
 .product-cta-phone{white-space:nowrap}
@@ -983,3 +983,10 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .product-sticky-bar a{min-height:56px;padding:10px 4px;font-size:17px}
   .site-head.open~.product-sticky-bar{display:none}
 }
+/* 시안A 2026-11-30 홈페이지팀: 채운 주황 = 화면당 1개(도면견적 문의). 머리띠 버튼은 회색 테두리, PC 는 메뉴와 겹치는 제품소개 버튼 숨김 */
+.head-cta,.head-prod{border:1.5px solid var(--line-2);color:var(--ink);background:#fff;font-weight:800}
+.head-cta:hover,.head-prod:hover{border-color:var(--ink);background:#fff}
+@media (min-width:1024px){.head-prod{display:none}}
+/* F6 아래 띠: 첫 화면의 큰 버튼(.hero-cta)이 보이는 동안은 숨김 — 같은 버튼 두 번 보이지 않게, 폰 화면 확보. 큰 버튼이 없는 쪽은 늘 보임 */
+.dock{transition:transform .25s ease}
+.dock.is-off{transform:translateY(110%)}

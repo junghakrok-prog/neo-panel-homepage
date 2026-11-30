@@ -156,10 +156,11 @@
     '.a2hs .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}' +
     '.a2hs .ic{width:36px;height:36px;border-radius:9px;flex:none}' +
     '.a2hs .tx{flex:1;min-width:0;color:#fff}.a2hs .tx b{display:block;font-size:17px;color:#fff !important}.a2hs .tx span{display:block;font-size:15.5px;color:#dfe6ec !important}.a2hs .tip{color:#fff}' +
-    '.a2hs .go{background:#e67e22;color:#fff;border:0;border-radius:10px;padding:0 18px;min-height:48px;font-size:17px;font-weight:800;cursor:pointer;white-space:nowrap}' +
+    '.a2hs .go{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);border-radius:10px;padding:0 18px;min-height:48px;font-size:17px;font-weight:800;cursor:pointer;white-space:nowrap}' +
     '.a2hs .x{background:none;border:0;color:#fff;opacity:.8;font-size:26px;min-width:44px;min-height:44px;cursor:pointer}' +
     '.a2hs .tip{max-width:1180px;margin:0 auto;padding:0 16px 12px;font-size:16px;line-height:1.6}' +
-    '.a2hs .tip b{color:#ffb36b}';
+    '.a2hs .tip b{color:#ffb36b}' +
+    '@media (max-width:600px){.a2hs .in{padding:6px 12px}.a2hs .tx span{display:none}.a2hs .ic{width:30px;height:30px}.a2hs .go{min-height:44px;padding:0 14px}}';
   document.head.appendChild(css);
   var bar = document.createElement('div');
   bar.className = 'a2hs'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', mobile ? '홈 화면에 추가' : '즐겨찾기 추가');
@@ -221,4 +222,11 @@
   track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { setPlay(false); go(cur + 1); } else if (e.key === 'ArrowLeft') { setPlay(false); go(cur - 1); } });
   try { new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.4 }).observe(track); } catch (e) { visible = true; }
   setPlay(playing); upd(); timer = setInterval(tick, 1500);
+})();
+
+/* F6 (2026-11-30 홈페이지팀) 아래 띠 조건부 표시 — 첫 화면 큰 버튼이 화면 밖으로 나가면 띠를 올린다 */
+(function () {
+  var dock = document.querySelector('.dock'), hero = document.querySelector('.hero-cta, .dq-hero-cta');
+  if (!dock || !hero || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) { dock.classList.toggle('is-off', es[0].isIntersecting); }).observe(hero);
 })();
