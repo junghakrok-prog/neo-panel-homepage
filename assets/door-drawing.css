@@ -153,3 +153,6 @@ table.spec.fd-spec tbody th{width:26%;min-width:92px}
   .dq-hero-card,.dq-target-card,.dq-why-box,.dq-app-bar{padding:16px}
   .dq-card-actions .btn,.dq-hero-cta .btn,.dq-home-cta .btn{font-size:18px;padding:0 14px}
 }
+/* 12-02 사장님: 4단계 그림을 실제 검수 영상·견적서 컷으로 — 실제 자료라는 것과 가린 것을 한 줄로 알림 */
+.dq-flow-note{margin-top:24px;font-size:17px;color:var(--muted);line-height:1.6}
+.dq-flow-note+.dq-flow{margin-top:8px}
