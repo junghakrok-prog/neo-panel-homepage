@@ -1,5 +1,5 @@
 /* ---------- 방화문 제품 상세 · 사양 안내 · 모델 갤러리 ---------- */
-.fd-cta{margin-top:22px;background:linear-gradient(135deg,#fff8ef,#f4f8fc);border:1px solid #eadcc9;border-radius:var(--r-lg);padding:20px 22px;display:grid;gap:14px;align-items:center}
+.fd-cta{margin-top:22px;background:linear-gradient(135deg,#fff8ef,#f4f8fc);border:1px solid #eadcc9;border-radius:var(--r-lg);padding:24px 24px;display:grid;gap:14px;align-items:center}
 .fd-cta-txt b{display:block;font-size:19px;font-weight:800;color:var(--ink)}
 .fd-cta-txt p{margin-top:4px;font-size:18px;color:#3c4247;line-height:1.6}
 .fd-cta-btns{display:flex;flex-wrap:wrap;gap:8px}
@@ -10,7 +10,7 @@
 .fd-jump a:hover{border-color:var(--orange);color:var(--orange-text);background:#fff9f2}
 .fd-grid2{margin-top:16px;display:grid;gap:14px}
 @media (min-width:760px){.fd-grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.fd-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.fd-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 24px}
 .fd-box h3{font-size:24px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px}
 .fd-box h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);flex:none}
 .fd-box p{margin-top:8px;font-size:17px;color:#2b3137;line-height:1.7}
@@ -24,7 +24,7 @@ table.spec.fd-spec tbody th{width:26%;min-width:92px}
   table.spec.fd-spec th,table.spec.fd-spec td{padding:10px 11px}
   table.spec.fd-spec tbody th{width:28%;min-width:78px}
 }
-.fd-callout{margin-top:14px;background:#fffaf2;border:1px solid #efd8b8;border-left:4px solid var(--orange);border-radius:12px;padding:14px 16px;font-size:17px;line-height:1.7;color:#2b3137}
+.fd-callout{margin-top:14px;background:#fffaf2;border:1px solid #efd8b8;border-left:4px solid var(--orange);border-radius:12px;padding:16px 16px;font-size:17px;line-height:1.7;color:#2b3137}
 .fd-callout b{color:var(--ink);font-weight:800}
 .fd-check{margin-top:14px;list-style:none;display:grid;gap:10px}
 @media (min-width:720px){.fd-check{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -69,7 +69,7 @@ table.spec.fd-spec tbody th{width:26%;min-width:92px}
 .dq-home-sec{background:linear-gradient(180deg,#ffffff,#fbf8f2);border-bottom:1px solid var(--line)}
 .dq-home-head{margin-top:10px;display:grid;gap:16px;align-items:end}
 @media (min-width:960px){.dq-home-head{grid-template-columns:minmax(0,1fr) auto;gap:28px}}
-.dq-policy-pill{background:#fff8ef;border:1.5px solid #efd3b0;border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:3px}
+.dq-policy-pill{background:#fff8ef;border:1.5px solid #efd3b0;border-radius:16px;padding:16px 16px;display:flex;flex-direction:column;gap:3px}
 .dq-policy-pill b{font-size:17px;font-weight:800;color:var(--orange-text)}
 .dq-policy-pill span{font-size:17px;color:#4a5056;font-weight:600}
 .dq-flow{margin-top:24px;display:grid;gap:14px;grid-template-columns:1fr}
@@ -97,21 +97,21 @@ table.spec.fd-spec tbody th{width:26%;min-width:92px}
 .dq-hero-cta .btn{flex:1 1 200px}
 @media (min-width:720px){.dq-hero-cta .btn{flex:0 0 auto}}
 .dq-btn-kakao svg{background:#fee500;border-radius:6px;padding:2px}
-.dq-hero-card{background:#fff;border:1.5px solid #dce6ef;border-radius:var(--r-lg);padding:22px 22px 24px;box-shadow:0 16px 38px rgba(30,55,80,.1)}
+.dq-hero-card{background:#fff;border:1.5px solid #dce6ef;border-radius:var(--r-lg);padding:24px 24px 24px;box-shadow:0 16px 38px rgba(30,55,80,.1)}
 .dq-hero-card h2{font-size:24px;font-weight:800;color:var(--ink);padding-bottom:12px;border-bottom:2px solid var(--ink)}
 .dq-summary-list{list-style:none;margin-top:14px;display:grid;gap:12px}
 .dq-summary-list li{background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .dq-summary-list li b{display:block;font-size:17px;font-weight:800;color:var(--ink)}
 .dq-summary-list li span{display:block;margin-top:3px;font-size:17px;color:#4a5056;line-height:1.55}
 
-.dq-why-box{margin-top:24px;background:#fffaf2;border:1px solid #ecd6b6;border-left:5px solid var(--orange);border-radius:16px;padding:20px 22px}
+.dq-why-box{margin-top:24px;background:#fffaf2;border:1px solid #ecd6b6;border-left:5px solid var(--orange);border-radius:16px;padding:24px 24px}
 .dq-why-box h3{font-size:24px;font-weight:800;color:var(--ink)}
 .dq-why-box p{margin-top:8px;font-size:17px;line-height:1.75;color:#2b3137}
 .dq-why-box b{color:var(--ink);font-weight:800}
 
 .dq-target-grid{margin-top:24px;display:grid;gap:18px}
 @media (min-width:860px){.dq-target-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}}
-.dq-target-card{background:#fff;border:1.5px solid var(--line);border-radius:var(--r-lg);padding:24px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 22px rgba(25,45,65,.06)}
+.dq-target-card{background:#fff;border:1.5px solid var(--line);border-radius:var(--r-lg);padding:24px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 22px rgba(25,45,65,.06)}
 .dq-target-card.primary{border-color:#e69b50;box-shadow:0 10px 26px rgba(211,84,0,.1)}
 .dq-role-tag{align-self:flex-start;display:inline-flex;align-items:center;font-size:17px;font-weight:800;padding:4px 12px;border-radius:100px;background:#fff0df;color:var(--orange-text)}
 .dq-role-tag.owner{background:#e7f2fb;color:#1b4f82}
@@ -144,7 +144,7 @@ table.spec.fd-spec tbody th{width:26%;min-width:92px}
 .dq-contact-grid{margin-top:24px;display:grid;gap:14px}
 @media (min-width:900px){.dq-contact-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}}
 .dq-contact-grid .call-card{display:flex;flex-direction:column;justify-content:center}
-.dq-app-bar{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;display:grid;gap:16px;align-items:center}
+.dq-app-bar{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 24px;display:grid;gap:16px;align-items:center}
 @media (min-width:960px){.dq-app-bar{grid-template-columns:1fr auto}}
 .dq-app-bar b{display:block;font-size:19px;font-weight:800;color:var(--ink)}
 .dq-app-bar p{margin-top:4px;font-size:17px;color:#4a5056}
