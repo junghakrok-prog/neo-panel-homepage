@@ -1008,6 +1008,6 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 @media (max-height:500px) and (max-width:1023.98px){.site-head{position:relative}}
 @media (max-height:500px) and (max-width:1023.98px){.home-hero h1{font-size:32px;line-height:1.25}.home-hero .eyebrow{display:none}.home-hero .hero-in{padding-top:16px}}
 /* 폴드 겉화면 등 360px 이하: 머리띠에 로고·3D·제품소개·메뉴가 다 안 들어가 메뉴(≡)가 잘렸다 → 제품소개는 메뉴 안에 있으므로 머리띠에서 뺀다 */
-@media (max-width:360px){.head-prod{display:none}}
+@media (max-width:429.98px){.head-prod{display:none}}
 /* 글씨 기준(헌법 제4조 홈페이지 예외, 총괄 11-30): 본문 17px+ · 버튼 18px+ · 제목 24px+. 원문 속 <small> 도 17px 아래로 줄지 않게 (로고 글자는 더 구체적인 규칙이 따로 정함) */
 small{font-size:max(17px,.85em)}
