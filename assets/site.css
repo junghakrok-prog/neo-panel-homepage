@@ -1034,7 +1034,9 @@ small{font-size:max(17px,.85em)}
     padding:8px;
     grid-template-columns:auto minmax(0,1fr);
     gap:8px;
-    border:0;
+    background:var(--warm);
+    border-right:0;
+    border-bottom:1px solid #e9e6dd;
   }
   #products .panel-material{position:static;align-self:start}
   #products .panel-choice-photo img{height:96px}
@@ -1070,18 +1072,15 @@ small{font-size:max(17px,.85em)}
   #contact .call-card{
     padding:8px 16px;
     line-height:1.4;
-    background:var(--neo-surface);
-    color:var(--neo-ink);
-    border:1px solid var(--neo-line);
   }
   #contact .call-card .nx-ico{
     right:16px;
     bottom:8px;
-    width:32px;
-    height:32px;
+    width:48px;
+    height:48px;
   }
-  #contact .call-card strong, #contact .call-card span{margin:0}
-  #contact .call-card span{padding:0 40px 0 0;background:none;font-size:18px}
+  #contact .call-card strong{margin:0}
+  #contact .call-card span{margin-top:8px;padding:8px 16px;font-size:18px}
   #contact .contact-list{margin-top:8px;gap:8px}
   #contact .cl{min-height:48px;gap:8px;padding:8px;line-height:1.4}
   #contact a.cl b{font-size:18px}
@@ -1102,6 +1101,7 @@ small{font-size:max(17px,.85em)}
   #contact .addr p, #contact .addr .row{margin-top:8px}
   #contact .addr p{line-height:1.5}
   #contact .addr .btn{min-height:48px;padding:0 8px}
+  /* 연락처의 채운 주황은 전화상담 한 곳에 둔다. */
   #contact .addr .btn-primary{
     background:var(--neo-surface);
     border-color:var(--neo-line);
