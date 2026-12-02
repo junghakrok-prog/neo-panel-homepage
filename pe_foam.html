@@ -53,8 +53,7 @@
         else if(u.hostname==='apps.apple.com'&&/id6807864957/.test(u.pathname))dest='apple';
         else return;
         var where='';
-        if(a.classList.contains('head-cta'))where='header';
-        else{ var p=a.closest('[id]'); if(p&&p.id&&p.id!=='main')where=p.id; else{ var c=a.closest('section,footer,aside,header'); where=c?(c.tagName.toLowerCase()+(c.className?'.'+String(c.className).split(' ')[0]:'')):'body'; } }
+        { var p=a.closest('[id]'); if(p&&p.id&&p.id!=='main')where=p.id; else{ var c=a.closest('section,footer,aside,header'); where=c?(c.tagName.toLowerCase()+(c.className?'.'+String(c.className).split(' ')[0]:'')):'body'; } }
         where=(where+'|'+(a.className?String(a.className).split(' ').filter(function(x){return x!=='btn';}).join('.'):'a')).slice(0,90);
         gtag('event','homepage_to_app',{where:where,dest:dest});
       }catch(err){}
@@ -83,7 +82,6 @@
     </ul>
     <div class="head-actions">
       <a class="head-tel" href="tel:041-548-0484">041-548-0484</a>
-      <a class="btn head-cta" href="https://junghakrok-prog.github.io/" target="_blank" rel="noopener">3D 견적 시작</a>
       <a class="btn head-prod" href="products.html">제품소개</a>
       <a class="icon-btn head-call" href="tel:041-548-0484" aria-label="전화 상담 041-548-0484"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -109,7 +107,7 @@
 </div></section>
 <nav class="subnav" aria-label="컬러강판 안의 페이지"><ul><li><a href="zinc_panel.html">징크강판</a></li><li><a href="roof_panel.html">지붕강판</a></li><li><a href="louver_steel.html">루버강판</a></li><li><a href="v115.html">V-115</a></li><li><a href="pe_foam.html" aria-current="page">PE폼</a></li><li><a href="color_palette.html">색상표</a></li></ul></nav>
 <div class="wrap page-grid">
-  <aside class="side" aria-label="컬러강판 메뉴"><div class="side-box"><h2>컬러강판</h2><ul><li><a href="zinc_panel.html">징크강판</a></li><li><a href="roof_panel.html">지붕강판</a></li><li><a href="louver_steel.html">루버강판</a></li><li><a href="v115.html">V-115</a></li><li><a href="pe_foam.html" aria-current="page">PE폼</a></li><li><a href="color_palette.html">색상표</a></li></ul></div><div class="side-help"><b>전화 상담</b><a class="tel" href="tel:041-548-0484">041-548-0484</a><a class="btn btn-primary" href="https://junghakrok-prog.github.io/" target="_blank" rel="noopener">3D 견적 시작하기 <span class="arr">→</span></a></div></aside>
+  <aside class="side" aria-label="컬러강판 메뉴"><div class="side-box"><h2>컬러강판</h2><ul><li><a href="zinc_panel.html">징크강판</a></li><li><a href="roof_panel.html">지붕강판</a></li><li><a href="louver_steel.html">루버강판</a></li><li><a href="v115.html">V-115</a></li><li><a href="pe_foam.html" aria-current="page">PE폼</a></li><li><a href="color_palette.html">색상표</a></li></ul></div><div class="side-help"><b>전화 상담</b><a class="tel" href="tel:041-548-0484">041-548-0484</a></div></aside>
   <article class="content">
 <h1>PE폼</h1>
 <p class="lead">경량이면서도 내구성이 뛰어나고 충격 흡수 능력이 높아서 패키징 및 보호재로 사용됩니다.</p>
@@ -179,7 +177,7 @@ HP: 010-4775-6318
   <a class="product-cta-kakao" href="https://open.kakao.com/o/pJBdCQgi" target="_blank" rel="noopener" data-product-cta="sticky_bar">카톡 문의</a>
   <a class="product-cta-web" href="https://junghakrok-prog.github.io/" target="_blank" rel="noopener" data-product-cta="sticky_bar">3D 견적 시작</a>
 </nav>
-<script src="assets/site.js?v=neo-20261130" defer></script>
+<script src="assets/site.js?v=neo-20261202" defer></script>
 <script src="assets/inquiry.js?v=20261107.1" defer></script>
 </body>
 </html>

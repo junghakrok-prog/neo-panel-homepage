@@ -231,3 +231,18 @@
   // 큰 버튼이 보이거나 아직 아래쪽(가로로 든 폰의 첫 화면)에 있으면 숨김 — 위로 지나간 뒤에만 띠를 올린다
   new IntersectionObserver(function (es) { var e = es[0]; dock.classList.toggle('is-off', e.isIntersecting || e.boundingClientRect.top > 0); }).observe(hero);
 })();
+
+/* 12-02 사장님 「3D 견적 시작 하나로 줄여」 — 본문의 3D 견적 버튼이 화면에 보이는 동안은 아래 띠의 3D 견적 칸을 감춘다(전화·카톡은 그대로) */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var isApp = function (a) { return /^https:\/\/junghakrok-prog\.github\.io\/?$/.test(a.href) && /3D 견적/.test(a.textContent); };
+  var bars = '.dock, .product-sticky-bar';
+  var body = [].filter.call(document.querySelectorAll('a'), function (a) { return isApp(a) && !a.closest(bars + ', .site-head'); });
+  if (!body.length) return;
+  var seen = new Set();
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+    document.documentElement.classList.toggle('app-cta-in-view', seen.size > 0);
+  });
+  body.forEach(function (a) { io.observe(a); });
+})();

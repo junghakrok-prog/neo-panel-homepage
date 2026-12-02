@@ -598,9 +598,9 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .greet-doc.one{grid-template-columns:1fr!important;max-width:880px}
 .greet-card .name{white-space:nowrap;font-size:clamp(34px,8.4vw,60px)}
 /* 머리띠 버튼(3D 견적 시작·제품소개) — 한곳에 모음(12-02 정리, 예전 6곳). 보조 버튼 = 흰 바탕·회색 테두리 48px(8×6), 채운 주황은 화면당 1개라 여기선 안 씀 */
-.head-cta,.head-prod{min-height:48px;padding:0 16px;font-size:18px;font-weight:800;border-radius:var(--neo-radius);border:1.5px solid var(--line-2);color:var(--ink);background:#fff}
-.head-cta:hover,.head-prod:hover{border-color:var(--ink);background:#fff}
-@media (max-width:430px){.head-cta,.head-prod{padding:0 8px}}
+.head-prod{min-height:48px;padding:0 16px;font-size:18px;font-weight:800;border-radius:var(--neo-radius);border:1.5px solid var(--line-2);color:var(--ink);background:#fff}
+.head-prod:hover{border-color:var(--ink);background:#fff}
+@media (max-width:430px){.head-prod{padding:0 8px}}
 @media (max-width:1023px){.head-call{display:none}}
 @media (max-width:430px){.head-actions{gap:6px}}
 @media (max-width:380px){.logo-txt small{display:none}}
@@ -989,8 +989,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 /* 가로로 든 폰(높이 500 이하): 머리띠를 따라다니게 하지 않음 — 390 높이에서 고정 띠 3개가 화면 절반을 덮었다(대원칙 제9). 할 일 버튼은 스크롤 뒤 아래 띠가 맡는다 */
 @media (max-height:500px) and (max-width:1023.98px){.site-head{position:relative}}
 @media (max-height:500px) and (max-width:1023.98px){.home-hero h1{font-size:32px;line-height:1.25}.home-hero .eyebrow{display:none}.home-hero .hero-in{padding-top:16px}}
-/* 폴드 겉화면 등 360px 이하: 머리띠에 로고·3D·제품소개·메뉴가 다 안 들어가 메뉴(≡)가 잘렸다 → 제품소개는 메뉴 안에 있으므로 머리띠에서 뺀다 */
-@media (max-width:429.98px){.head-prod{display:none}}
+/* 12-02 사장님 「3D 견적 시작 하나로 줄여」: 머리띠의 3D 견적 버튼을 뺐다(늘 붙어 있어 본문·아래 띠의 같은 버튼과 화면마다 두 번 보였음). 그 자리가 비어 폰에서도 제품소개 버튼을 다시 보인다 */
 /* 글씨 기준(헌법 제4조 홈페이지 예외, 총괄 11-30): 본문 17px+ · 버튼 18px+ · 제목 24px+. 원문 속 <small> 도 17px 아래로 줄지 않게 (로고 글자는 더 구체적인 규칙이 따로 정함) */
 small{font-size:max(17px,.85em)}
 /* F7 폰 페이지 길이(대원칙 제9, 12-02): 홈 폰 390 전체 16,305px 중 세로로 쌓인 카드 묶음 2개가 3,170px(앱 기능 3장 1,481 · 도면견적 4단계 1,694).
@@ -1000,3 +999,7 @@ small{font-size:max(17px,.85em)}
   #app .app-details::-webkit-scrollbar,.dq-home-sec .dq-flow::-webkit-scrollbar{display:none}
   #app .app-detail,.dq-home-sec .dq-step{scroll-snap-align:start}
 }
+/* 12-02 「3D 견적 시작 하나로 줄여」: 본문 3D 견적 버튼이 보이는 동안 아래 띠의 같은 칸을 감춤(site.js). 남은 칸이 띠를 나눠 씀 */
+.app-cta-in-view .dock a[href^="https://junghakrok-prog.github.io"],.app-cta-in-view .product-sticky-bar .product-cta-web{display:none}
+.app-cta-in-view .dock{grid-template-columns:1fr}
+@media (max-width:1023.98px){.app-cta-in-view .product-sticky-bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
