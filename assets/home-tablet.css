@@ -1,6 +1,6 @@
 /* 모바일 첫 사진 속 태블릿. 원본 캡처에서 상하 전체와 좌우의 앱 영역을 그대로 보여준다. */
 @media (max-width:719.98px){
-  .home-hero .stage.home.with-tablet{margin-top:0;--l:9.61%;--t:31.61%;--w:43.98%}
+  .home-hero .stage.home.with-tablet{margin-top:0;--l:9.61%;--t:31.6%;--w:44.08%}
   .with-tablet .stage-photo picture,.with-tablet .stage-photo img{display:block}
   .with-tablet .stage-app{height:15.24%;transition:none;transform:none}
   .with-tablet .stage-app:focus-visible{outline:3px solid white;outline-offset:4px}
@@ -10,11 +10,5 @@
   }
   .with-tablet .dev-screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
   .with-tablet .dev::before,.with-tablet .dev::after,.with-tablet .dev-screen::after{display:none}
-  .home-hero .with-tablet .stage-app .shot-tag,.home-hero .with-tablet .stage-app .shot-note{
-    position:absolute;left:50%;right:auto;top:auto;bottom:auto;transform:translateX(-50%);
-    white-space:nowrap;border:0;box-shadow:none;background:none;padding:0;color:white;text-shadow:0 1px 4px #101820;
-  }
-  .home-hero .with-tablet .stage-app .shot-tag{top:114%;font-size:clamp(13px,3.75vw,18px);font-weight:800}
-  .home-hero .with-tablet .stage-app .shot-tag::after{content:" ↗"}
-  .home-hero .with-tablet .stage-app .shot-note{top:136%;font-size:clamp(11px,3.2vw,15px);font-weight:500}
+  .with-tablet .stage-app .shot-tag,.with-tablet .stage-app .shot-note{display:none}
 }
