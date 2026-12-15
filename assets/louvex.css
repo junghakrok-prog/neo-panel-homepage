@@ -40,9 +40,6 @@
 .lv .lv-head a{padding:8px 0}
 .lv .product-cta-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
 
-.lv [data-natural]{display:flex;align-items:center;gap:12px;padding:6px 14px 6px 6px;font-weight:700;margin:12px 0}
-.lv [data-natural]::before{content:"";width:66px;height:40px;border-radius:5px;background:url(../img/p/louver_steel/002_natural.png) 36% 44%/640px auto}
-.lv [data-natural][aria-pressed=true]{border-color:#036590;box-shadow:inset 0 0 0 2px #036590}
 
 .lv .lv-joint{margin:24px 0;padding:18px;background:#f5f7f8;border-radius:14px;scroll-margin-top:100px}
 .lv .lv-joint h2{margin:0}
@@ -53,3 +50,12 @@
 .lv-joint[data-state=out] .lv-a{transform:translate(130px,83px) scale(1.45,-1.45)}
 .lv-joint[data-state=out] .lv-b{transform:translate(240px,83px) scale(1.45,-1.45)}
 .lv .lv-note a{color:#065b87;text-decoration:underline}
+.lv .lv-hero [hidden]{display:none}
+.lv .lv-render{width:100%;height:auto;display:block;max-height:520px;background:white;object-fit:contain}
+.lv .lv-woods{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.lv .lv-woods button{margin:0;padding:8px;font-size:14px;text-align:center;flex:1}
+.lv .lv-woods button::before{content:"";display:block;width:100%;height:30px;background:var(--grain) 50% 45%/320% auto;border-radius:5px;margin:0 0 5px}
+.lv .lv-woods [data-natural]{display:block;--grain:url(../img/p/louver_steel/002_natural.webp)}
+.lv [data-wood=dark]{--grain:url(../img/p/louver_steel/003_dark_brown.webp)}
+.lv [data-wood=red]{--grain:url(../img/p/louver_steel/004_red_brown.webp)}
+.lv .lv-woods button[aria-pressed=true]{border-color:#036590;box-shadow:inset 0 0 0 2px #036590}

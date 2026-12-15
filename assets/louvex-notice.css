@@ -75,3 +75,29 @@ html:has(.lv-sale[open]){overflow:hidden}
  .lv-measure b{font-size:22px}
  .lv-tools{padding-block:0}
 }
+.lv-sale .lv-photo{background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;min-width:0}
+.lv-sale .lv-photo img{position:static;transform:none;object-fit:contain;flex:1;min-height:0;height:0;max-height:264px}
+.lv-sale .lv-woods{display:flex;gap:4px;justify-content:center;width:100%}
+.lv-sale .lv-woods button{font-size:14px;min-height:40px;padding:0 9px;border:1px solid #ddd;border-radius:20px}
+.lv-sale .lv-woods button[aria-pressed=true]{background:#173747;color:white}
+@media(max-width:630px) and (orientation:portrait){
+ .lv-sale .lv-photo{height:clamp(155px,34vh,268px);padding-bottom:0}
+ .lv-sale .lv-photo img{width:85%}
+ .lv-sale .lv-copy{padding-block:8px}
+ .lv-sale .lv-woods button{min-height:36px;font-size:13px}
+ .lv-sale .lv-x{top:4px;right:4px}
+}
+@media(orientation:landscape) and (max-height:480px),(max-width:630px) and (orientation:landscape){
+ .lv-sale .lv-content{grid-template-columns:43% 1fr}
+ .lv-sale .lv-woods button{font-size:12px;padding:0 4px;min-height:32px}
+ .lv-sale .lv-copy .lv-spec{display:block;font-size:11px;margin:0}
+ .lv-sale .lv-copy{padding-block:6px}
+}
+@media(orientation:landscape) and (max-height:480px),(max-width:630px) and (orientation:landscape){
+ .lv-sale .lv-photo img{max-height:130px}
+}
+@media(max-width:630px) and (orientation:portrait) and (max-height:620px){
+ .lv-sale .lv-photo{height:144px}
+ .lv-sale .lv-copy p{font-size:14px}
+ .lv-sale .lv-copy .lv-spec{margin:2px 0}
+}

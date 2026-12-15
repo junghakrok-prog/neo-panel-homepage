@@ -23,5 +23,12 @@
   });
   const photo = box.querySelector('img');
   photo.src = photo.dataset.src;
+  const colors=box.querySelectorAll('[data-wood]');
+  for(const color of colors)color.onclick=()=>{
+    photo.src='img/p/louvex/wood-'+color.dataset.wood+'.webp';
+    photo.alt=color.textContent+' 우드 적용 예시';
+    for(const item of colors)item.setAttribute('aria-pressed',String(item===color));
+    box.querySelector('.lv-links a').href='louvex_panel.html?wood='+color.dataset.wood;
+  };
   box.showModal();
 })();
