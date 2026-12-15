@@ -1,25 +1,53 @@
 (()=>{
  const scope=document.querySelector('.lv');
+ const joint=scope.querySelector('.lv-joint');
+ const controls=scope.querySelectorAll('[data-fit]');
+ for(const button of controls)button.onclick=()=>{
+  joint.dataset.state=button.dataset.fit;
+  for(const item of controls)item.setAttribute('aria-pressed',String(item===button));
+ };
  const view=scope.querySelector('canvas'),ctx=view.getContext('2d',{willReadFrequently:true});
  const samples=[...scope.querySelectorAll('[data-coil]')];
  const cores=[...scope.querySelectorAll('[data-core]')];
  const natural=scope.querySelector('[data-natural]');
  const wood=new Image();
  let panel=cores[1],sample=natural;
- // Illustrative visible profile. No end locks or nominal thickness assumptions.
+ // 600 mm module. Fold radii, hooks and liner offsets are schematic.
+ const tongue=[[-56,-10],[-56,0],[-10,0],[-10,34],[-7,34],[0,12],[-8,9],[-8,0],[0,0]];
+ const profile=[[0,0]];
+ for(let n=0;n<500;n+=100)profile.push([n+44,0],[n+44,36],[n+100,36],[n+100,0]);
+ profile.push([544,0]);
+ const hood=[[544,-10],[544,0],[544,17],[547,20],[544,23],[544,36],[600,36],[600,12],[592,9],[594,2]];
+ const liner=[[544,-54],[524,-54],[524,-61],[-76,-61],[-76,-54],[-56,-54],[-56,-47]];
+ const core=[[-56,0],...profile,[544,-54],[524,-54],[524,-61],[-56,-61]];
  const textures=new Map();
  function render(){
   const base=sample.dataset.color,kind=sample.dataset.kind,glass=panel===cores[1];
   const c=ctx; c.setTransform(1.5,0,0,1.5,0,0);c.fillStyle='#f1f2f0';c.fillRect(0,0,1040,650);
   let seed=5163;
   const rand=()=>((seed=seed*16807%2147483647)/2147483647);
-  const point=(x,z,d=0)=>[61+1.5*x-.58*z,147+1.25*z+383*d];
+  const point=(x,z,d=0)=>[128+1.4*x-.46*z,147+1.25*z+383*d];
   const path=points=>{c.beginPath();for(const p of points)c.lineTo(...p);c.closePath()};
   function paint(points,fill){path(points);c.fillStyle=fill;c.fill()}
-  const profile=[[0,0]];
-  for(let n=0;n<600;n+=100)profile.push([n+44,0],[n+44,36],[n+100,36],[n+100,0]);
-  c.save();c.shadowColor='#14243545';c.shadowBlur=46;c.shadowOffsetY=23;
-  paint([...profile.map(([x,z])=>point(x,z,1)),point(600,-68,1),point(0,-68,1)],'#485259');c.restore();
+  function seam(line,color,width){
+   c.beginPath();line.forEach(([x,z])=>c.lineTo(...point(x,z)));
+   c.strokeStyle=color;c.lineWidth=width;c.lineJoin='round';c.stroke();
+  }
+  function sweep(line,colors){
+   for(let i=1;i<line.length;i++){
+    const a=line[i-1],b=line[i];
+    paint([point(...a),point(...b),point(...b,1),point(...a,1)],colors[(i-1)%colors.length]);
+   }
+  }
+  c.save();c.shadowColor='#14243545';c.shadowBlur=42;c.shadowOffsetY=21;
+  paint(core.map(([x,z])=>point(x,z,1)),'#485259');c.restore();
+  sweep(liner,['#687378','#303942','#939ca1','#56626a']);
+  sweep([[544,-54],[544,0]],['#9a8d79']);
+  sweep(tongue.slice(1,7),['#635d56','#303940','#d8d7cf','#837a69','#37332e']);
+  sweep(hood.slice(1,6),['#50483e','#736854','#40382f','#4c443a']);
+  sweep(hood.slice(6).reverse(),['#63594d','#a29b8c']);
+  surface(544,600,36,36,.02);
+  surface(600,600,36,12,.55);
   function surface(x,end,z,height,shade){
    const p=point(x,z),q=point(end,height),delta=[q[0]-p[0],q[1]-p[1]];
    c.save(); c.transform(delta[0],delta[1],0,383,p[0],p[1]);
@@ -69,19 +97,18 @@
    const [x,z]=profile[i-1],[x1,z1]=profile[i];
    if(z1<=z)surface(x,x1,z,z1,x===x1?.62:z?.02:.38);
   }
-  // The fascia closes the end and the top cut reveals the core.
-  paint([point(600,0),point(600,-68),point(600,-68,1),point(600,0,1)],'#424951');
-  c.globalAlpha=.82;paint([point(600,0),point(600,-68),point(600,-68,1),point(600,0,1)],base);c.globalAlpha=1;
-  const front=profile.map(([x,z])=>point(x,z));
-  c.save();paint([...front,point(600,-68),point(0,-68)],glass?'#d0a24f':'#e3e0d9');c.clip();
+  c.save();paint(core.map(([x,z])=>point(x,z)),glass?'#d0a24f':'#e3e0d9');c.clip();
   for(let i=0;i<18500;i++){
-   const x=rand()*600,[u,v]=point(x,rand()*110-70);
+   const x=rand()*600-56,[u,v]=point(x,rand()*110-70);
    c.globalAlpha=.06+rand()*.28;c.fillStyle=i%3?'#fff':glass?'#6f4616':'#655e54';
    c.beginPath();c.ellipse(u,v,glass?rand()*6+.4:rand()*1.6+.4,glass?.38:1.2,rand()*3,0,Math.PI*2);c.fill();
   }
   c.restore();
-  c.beginPath();front.forEach(p=>c.lineTo(...p));c.strokeStyle='#323b40';c.lineWidth=2;c.stroke();
-  c.beginPath();c.moveTo(...point(0,-68));c.lineTo(...point(600,-68));c.lineTo(...point(600,-68,1));c.lineWidth=3;c.stroke();
+  seam(profile,'#413b35',2);
+  for(const line of [liner,tongue,hood]){
+   seam(line,'#232f36',3.4);
+   seam(line,'#b4bfc2',.95);
+  }
   const mini=scope.querySelector('.lv-mini canvas');
   mini.getContext('2d').clearRect(0,0,mini.width,mini.height);
   mini.getContext('2d').drawImage(view,0,0,mini.width,mini.height);
@@ -91,7 +118,7 @@
   view.setAttribute('aria-label',caption+' 단면 예시');
   for(const b of [...cores,natural,...samples])b.setAttribute('aria-pressed',String(b===sample||b===panel));
  }
- wood.onload=render;wood.src="img/p/louver_steel/002_natural.png";
+ wood.onload=()=>{render();view.dataset.texture='ready'};wood.src="img/p/louver_steel/002_natural.png";
  for(const b of [natural,...samples])b.onclick=()=>{sample=b;render()};
  for(const b of cores)b.onclick=()=>{panel=b;render()};
  render();
