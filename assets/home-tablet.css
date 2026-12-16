@@ -1,8 +1,8 @@
-/* 모바일 첫 사진 속 태블릿. 원본 캡처에서 상하 전체와 좌우의 앱 영역을 그대로 보여준다. */
+/* 미숙 모바일 사진(1530×2720) 속 태블릿 내측 (148, 862)~(821, 1271). 실제 앱 캡처와 링크를 함께 맞춘다. */
 @media (max-width:719.98px){
-  .home-hero .stage.home.with-tablet{margin-top:0;--l:9.65%;--t:31.62%;--w:44.02%}
+  .home-hero .stage.home.with-tablet{margin-top:0;--l:9.673%;--t:31.691%;--w:43.987%}
   .with-tablet .stage-photo picture,.with-tablet .stage-photo img{display:block}
-  .with-tablet .stage-app{height:15.19%;transition:none;transform:none}
+  .with-tablet .stage-app{height:15.037%;transition:none;transform:none}
   .with-tablet .stage-app:focus-visible{outline:3px solid white;outline-offset:4px}
   .with-tablet .dev,.with-tablet .dev-screen,.with-tablet .dev-screen picture{
     display:block;width:100%;height:100%;padding:0;background:#eef3f9;box-shadow:none;
