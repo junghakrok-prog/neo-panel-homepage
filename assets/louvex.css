@@ -55,7 +55,7 @@
 .lv .lv-woods{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
 .lv .lv-woods button{margin:0;padding:8px;font-size:14px;text-align:center;flex:1}
 .lv .lv-woods button::before{content:"";display:block;width:100%;height:30px;background:var(--grain) 50% 45%/320% auto;border-radius:5px;margin:0 0 5px}
-.lv .lv-woods [data-natural]{display:block;--grain:url(../img/p/louver_steel/002_natural.webp)}
-.lv [data-wood=dark]{--grain:url(../img/p/louver_steel/003_dark_brown.webp)}
-.lv [data-wood=red]{--grain:url(../img/p/louver_steel/004_red_brown.webp)}
+.lv .lv-woods [data-natural]{display:block;--grain:url(../img/p/louver/swatch-light.jpg)}
+.lv [data-wood=medium]{--grain:url(../img/p/louver/swatch-medium.jpg)}
+.lv [data-wood=dark]{--grain:url(../img/p/louver/swatch-dark.jpg)}
 .lv .lv-woods button[aria-pressed=true]{border-color:#036590;box-shadow:inset 0 0 0 2px #036590}

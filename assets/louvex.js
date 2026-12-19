@@ -24,7 +24,7 @@
  const liner=[[544,-54],[524,-54],[524,-61],[-76,-61],[-76,-54],[-56,-54],[-56,-47]];
  const core=[[-56,0],...profile,[544,-54],[524,-54],[524,-61],[-56,-61]];
  woods[1].dataset.kind=woods[2].dataset.kind='wood';
- woods[1].dataset.color='#986442';woods[2].dataset.color='#c06533';
+ woods[1].dataset.color='#795a40';woods[2].dataset.color='#342524';
  const textures=new Map();
  function render(){
   const finish=sample.dataset.wood;
@@ -34,7 +34,7 @@
   if(showPhoto){
    const url='img/p/louvex/wood-'+finish+'.webp';
    if(photo.getAttribute('src')!==url)photo.src=url;
-   photo.alt=sample.textContent+' 우드 적용 예시';
+   photo.alt=(sample.dataset.name||sample.textContent)+' 적용 예시';
   }
   const base=sample.dataset.color,kind=sample.dataset.kind,glass=panel===cores[1];
   const c=ctx; c.setTransform(1.5,0,0,1.5,0,0);c.fillStyle='#f1f2f0';c.fillRect(0,0,1040,650);
@@ -126,13 +126,13 @@
   const mini=scope.querySelector('.lv-mini canvas');
   mini.getContext('2d').clearRect(0,0,mini.width,mini.height);
   mini.getContext('2d').drawImage(view,0,0,mini.width,mini.height);
-  const caption=panel.dataset.core+' · '+sample.textContent.trim().replace(/\s+/g,' ');
-  scope.querySelector('output').textContent=caption+(finish?' 우드':'');
+  const caption=panel.dataset.core+' · '+(sample.dataset.name||sample.textContent.trim().replace(/\s+/g,' '));
+  scope.querySelector('output').textContent=caption;
   scope.querySelector('.lv-mini span').textContent=caption;
   view.setAttribute('aria-label',caption+' 단면 예시');
   for(const b of [...cores,...woods,...samples])b.setAttribute('aria-pressed',String(b===sample||b===panel));
  }
- wood.onload=()=>{render();view.dataset.texture='ready'};wood.src="img/p/louver_steel/002_natural.png";
+ render();view.dataset.texture='ready';
  for(const b of [...woods,...samples])b.onclick=()=>{sample=b;render()};
  for(const b of cores)b.onclick=()=>{panel=b;render()};
  render();
