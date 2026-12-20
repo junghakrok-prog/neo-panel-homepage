@@ -26,13 +26,15 @@
  woods[1].dataset.kind=woods[2].dataset.kind='wood';
  woods[1].dataset.color='#795a40';woods[2].dataset.color='#342524';
  const textures=new Map();
+ const corePhotos={gw:new Image(),eps:new Image()};
+ for(const [k,im] of Object.entries(corePhotos)){im.onload=()=>render();im.src='img/p/louver/core-photo-'+k+'.jpg';}
  function render(){
   const finish=sample.dataset.wood;
-  const showPhoto=!!finish && panel===cores[1];
+  const showPhoto=!!finish;
   photo.hidden=!showPhoto;
   view.hidden=showPhoto;
   if(showPhoto){
-   const url='img/p/louvex/wood-'+finish+'.webp';
+   const url='img/p/louvex/wood-'+(panel===cores[1]?'':'eps-')+finish+'.webp';
    if(photo.getAttribute('src')!==url)photo.src=url;
    photo.alt=(sample.dataset.name||sample.textContent)+' 적용 예시';
   }
@@ -111,12 +113,10 @@
    const [x,z]=profile[i-1],[x1,z1]=profile[i];
    if(z1<=z)surface(x,x1,z,z1,x===x1?.62:z?.02:.38);
   }
-  c.save();paint(core.map(([x,z])=>point(x,z)),glass?'#d0a24f':'#e3e0d9');c.clip();
-  for(let i=0;i<18500;i++){
-   const x=rand()*600-56,[u,v]=point(x,rand()*110-70);
-   c.globalAlpha=.06+rand()*.28;c.fillStyle=i%3?'#fff':glass?'#6f4616':'#655e54';
-   c.beginPath();c.ellipse(u,v,glass?rand()*6+.4:rand()*1.6+.4,glass?.38:1.2,rand()*3,0,Math.PI*2);c.fill();
-  }
+  // 심재 = 사장님 실물 사진(그라스울·EPS 준불연, 앱 src/assets/cores 와 같은 파일) — 손으로 그린 알갱이 금지(12-21)
+  const corePhoto=corePhotos[glass?'gw':'eps'];
+  c.save();paint(core.map(([x,z])=>point(x,z)),glass?'#c2a161':'#7a7b81');
+  if(corePhoto.naturalWidth){c.clip();const pat=c.createPattern(corePhoto,'repeat');pat.setTransform(new DOMMatrix().scale(glass?.3:.16));c.fillStyle=pat;c.globalAlpha=1;c.fillRect(0,0,1040,650);}
   c.restore();
   seam(profile,'#413b35',2);
   for(const line of [liner,tongue,hood]){
@@ -145,4 +145,18 @@
  addEventListener('scroll',position,{passive:true});
  addEventListener('resize',position);
  position();
+})();
+(()=>{
+ const box=document.querySelector('.lv-box'); if(!box||!box.showModal)return;
+ const list=[...document.querySelectorAll('.lv-zoom')], img=box.querySelector('img');
+ let at=0;
+ const show=i=>{at=(i+list.length)%list.length;const b=list[at];img.src=b.dataset.big;img.alt=b.dataset.name+' '+b.dataset.code+' 견본';
+  box.querySelector('b').textContent=b.dataset.name;box.querySelector('small').textContent=b.dataset.code;box.querySelector('.lv-box-n').textContent=(at+1)+' / '+list.length};
+ list.forEach((b,i)=>b.onclick=()=>{show(i);box.showModal()});
+ box.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>show(at+Number(b.dataset.step)));
+ box.querySelector('[data-close]').onclick=()=>box.close();
+ box.addEventListener('click',e=>{if(e.target===box)box.close()});
+ box.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
+ let x0=null;img.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+ img.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(at+(d<0?1:-1));x0=null});
 })();
