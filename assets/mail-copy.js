@@ -18,6 +18,7 @@
   document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
     if (a.textContent.indexOf(ADDR) < 0) return;           /* 「메일」 짧은 버튼은 그대로 */
     if (a.nextElementSibling && a.nextElementSibling.classList.contains('mail-copy')) return;
+    if (a.closest('.quote-address')) return;               /* 문의 쪽은 바로 아래 「이메일 주소 복사」 단추 하나만 */
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'mail-copy'; b.textContent = a.classList.contains('btn') ? '메일 주소 복사' : '복사';
     b.setAttribute('aria-label', '메일 주소 복사 ' + ADDR);
