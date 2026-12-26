@@ -433,7 +433,7 @@ table.spec td{font-variant-numeric:tabular-nums}
 .call-card{background:linear-gradient(160deg,var(--action),var(--action-deep));color:#fff;border-radius:var(--r-lg);padding:24px;text-decoration:none;display:block}
 .call-card small{font-size:17px;font-weight:700;opacity:.92}
 .call-card strong{display:block;margin-top:4px;font-size:clamp(34px,9vw,46px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
-.call-card span{display:inline-flex;margin-top:12px;font-weight:700;background:rgba(255,255,255,.18);padding:8px 14px;border-radius:10px}
+.call-card span{display:inline-flex;margin-top:12px;font-weight:700;background:rgba(120,50,0,.28);padding:8px 14px;border-radius:10px}
 .contact-list{margin-top:14px;display:grid;gap:10px}
 .cl{display:flex;align-items:center;gap:14px;min-height:62px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px;text-decoration:none}
 .cl svg{flex:none;width:24px;height:24px}
@@ -819,6 +819,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .product-detail .content .sec>h2{border-bottom:1px solid #dce3e7;padding-bottom:16px}
 .detail-next{margin-top:32px;padding:24px;border:1px solid #e2e5e5;border-radius:18px;background:#f8f7f3;display:flex;gap:26px;align-items:center;justify-content:space-between}
 .detail-next span{font-size:17px;font-weight:700;color:var(--neo-primary-ink)}
+.detail-next-actions .btn .arr{color:inherit}
 .detail-next h2{font-size:24px;line-height:1.45;margin-top:8px;letter-spacing:-.025em}
 .detail-next p{font-size:17px;color:var(--muted);line-height:1.7;margin-top:8px;max-width:42em}
 .detail-next-actions{display:flex;flex-direction:column;gap:8px;flex-shrink:0;min-width:170px}
