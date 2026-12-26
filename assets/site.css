@@ -1225,3 +1225,12 @@ html.js .product-finder[hidden]{display:block}      /* 스크립트가 켜진 �
 @font-face{font-family:"NP Fallback";font-weight:600 900;src:local("AppleSDGothicNeo-Bold"),local("Apple SD Gothic Neo Bold"),local("Malgun Gothic Bold"),local("MalgunGothicBold");size-adjust:103%;ascent-override:112.6%;descent-override:28%;line-gap-override:0%}
 /* 글 속에 끼는 「복사」는 줄 높이를 늘리지 않게 */
 .doc .mail-copy{min-height:36px;margin-top:-4px;margin-bottom:-4px}
+.price-link{margin:12px 0}.price-link a{display:inline-flex;align-items:center;min-height:44px;font-size:17px;font-weight:700;color:var(--orange-text);text-underline-offset:4px}
+.detail-tools+.price-link{margin:-18px 0 22px}
+/* PC 제품 메뉴: 낮은 화면에서도 끝까지 볼 수 있게 메뉴 안에서 굴리고, 전체 보기·자재비 예시 줄을 맨 위에 둔다 */
+.mega{max-height:calc(100vh - 80px);overflow-y:auto;overscroll-behavior:contain}
+body:has(>.a2hs) .mega{max-height:calc(100vh - 80px - var(--a2hs-h,94px))}
+.mega-foot{order:-1;border-top:0;border-bottom:1px solid var(--line);padding:0 0 14px}
+/* 폰 메뉴 위쪽 단추가 화면 오른쪽으로 밀리지 않게 */
+.mp-cta{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:430px){.mp-cta .btn{font-size:16.5px;padding:0 6px;gap:4px}}
