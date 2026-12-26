@@ -43,3 +43,17 @@
  .quote-intro{padding-top:28px}.quote-lead{font-size:18px}.quote-grid{grid-template-columns:1fr;gap:18px}.quote-card{padding:24px 20px}.quote-call{flex-direction:column;align-items:stretch;padding:24px 20px}.quote-call .btn{white-space:normal;text-align:center;font-size:18px}.quote-guide ol{grid-template-columns:1fr;gap:10px}.quote-guide li{padding:18px}.video-quote-entry{flex-direction:column;align-items:stretch}.video-quote-entry .btn{text-align:center;font-size:18px}.home-quote-intro{font-size:17px}.home-hero .hero-cta .btn{font-size:18px!important;min-height:58px}.quote-main{padding-bottom:28px}
 }
 .quote-page .a2hs{display:none}
+
+/* 2026-12-26 도면 없는 손님의 사진 찍는 법 다섯 줄. 카카오톡 칸 바로 아래 */
+.quote-photo ol{list-style:none;counter-reset:ph;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.quote-photo li{counter-increment:ph;font-size:18px;line-height:1.5;word-break:keep-all}
+.quote-photo li::before{content:counter(ph);display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin-bottom:6px;border-radius:50%;background:#a84400;color:#fff;font-size:16px;font-weight:800}
+.quote-photo-safe{color:#a84400}
+@media(min-width:720px){.quote-photo{grid-column:1/-1}}
+@media(max-width:719.98px){
+ .quote-photo h2{margin-top:0;margin-bottom:6px}.quote-photo p.quote-photo-safe{font-size:17px;line-height:1.6}
+ .quote-photo ol{grid-template-columns:1fr;gap:6px}
+ .quote-photo li::before{display:inline-flex;margin:0 10px 0 0}
+}
+.quote-photo{scroll-margin-top:84px}
+.quote-photo-link{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:8px;font-size:18px;font-weight:800;color:var(--orange-text)}
