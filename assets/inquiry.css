@@ -44,7 +44,6 @@
 }
 .quote-page .a2hs{display:none}
 
-/* 2026-12-26 도면 없는 손님의 사진 찍는 법 다섯 줄. 카카오톡 칸 바로 아래 */
 .quote-photo ol{list-style:none;counter-reset:ph;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .quote-photo li{counter-increment:ph;font-size:18px;line-height:1.5;word-break:keep-all}
 .quote-photo li::before{content:counter(ph);display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin-bottom:6px;border-radius:50%;background:#a84400;color:#fff;font-size:16px;font-weight:800}

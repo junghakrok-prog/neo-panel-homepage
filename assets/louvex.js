@@ -9,7 +9,6 @@
  const photo=scope.querySelector('.lv-render');
  const samples=[...scope.querySelectorAll('[data-coil]')];
  const cores=[...scope.querySelectorAll('[data-core]')];
- // 16색 모두 같은 입체 렌더(외판·요철 따라 찬 심재·내판), 겉 재질만 색 견본으로 바꿈(12-21)
  const woodOf={G0E050S:'light',G60330S:'medium',G60340S:'dark'};
  const byWood={light:'G0E050S',medium:'G60330S',dark:'G60340S'};
  const requested=new URLSearchParams(location.search).get('wood');

@@ -1,13 +1,5 @@
 /* ㈜네오판넬 홈페이지 — 최소 스크립트: 출처 꼬리표 넘기기 · 모바일 메뉴 · 사진 크게 보기 */
 
-/* 출처 꼬리표 넘기기(사장님 2026-10-06 QR·당근·거래처 카톡 홍보) — QR·당근 등으로 들어온 주소의
-   utm_source·utm_medium·utm_campaign 을 이 탭의 sessionStorage 에 기억해 두고(처음 들어온 값 우선),
-   쪽 안의 판넬견적3D 웹 링크와 구글 플레이 링크에 그대로 붙인다 → 앱 GA4 에서 '어느 QR·채널로 왔는지'가 잡힌다.
-   · 꼬리표 없이 들어오면 아무 링크도 바꾸지 않는다(기존 '홈페이지 유입' 집계 그대로).
-   · 앱 개인정보처리방침(privacy.html)·앱스토어 링크는 건드리지 않는다. 이미 꼬리표·referrer 가 있는 링크도 그대로 둔다
-     (단 app.html 플레이 버튼의 기본 referrer=utm_source=homepage 는 채널 값으로 바꾼다).
-   · 외부로 보내는 것 없음, 개인정보 없음. 여기서 오류가 나도 아래 다른 기능은 그대로 돈다.
-   · 맨 앞에 두는 이유: 아래 블록이 오류로 멈춰도 이 블록은 먼저 끝나 있게. */
 (function(){
   try{
     var KEYS=['utm_source','utm_medium','utm_campaign'], SK='np_utm', APP_HOST='junghakrok-prog.github.io', PLAY_ID='com.neopanel.quote3d';
@@ -134,12 +126,7 @@
  bar.hidden=false;
 })();
 
-/* 방문자 수 표시는 2026-10-11 뺐다 — 파이어베이스 siteStats 규칙이 막혀(403) 숫자가 안 나오고 오류 요청만 생겼다. 규칙은 손대지 않음. */
 
-/* 최상단 '홈 화면에 추가 / 즐겨찾기 추가' 띠 (사장님 2026-10-06)
-   - 폰: 안드로이드 크롬·삼성인터넷은 설치 창을 바로 띄움, 아이폰·네이버앱 등은 방법 안내
-   - 컴퓨터: 즐겨찾기(Ctrl+D / ⌘+D) 안내 + 크롬·엣지면 바탕화면 바로가기(앱) 만들기
-   - 이미 홈 화면에서 연 경우·닫기 누른 뒤 30일은 안 보임 */
 (function () {
   try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {}); } catch (e) {}
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone;
@@ -203,7 +190,6 @@
   });
 })();
 
-/* 2026-10-11 시안 — 「3D 견적」 칸 실제 앱 화면 넘김: 1.5초마다 자동(앱 홈과 같게 — 사장님 "2.5초는 너무 늦다 1.5초로")(화면에 보일 때만), 손대면 멈춤, 화살표·밀기 */
 (function () {
   var reel = document.querySelector('.intro-reel'); if (!reel) return;
   var track = reel.querySelector('.reel-track'), slides = reel.querySelectorAll('.reel-slide');
@@ -225,7 +211,6 @@
   setPlay(playing); upd(); timer = setInterval(tick, 1500);
 })();
 
-/* F6 (2026-11-30 홈페이지팀) 아래 띠 조건부 표시 — 첫 화면 큰 버튼이 화면 밖으로 나가면 띠를 올린다 */
 (function () {
   var dock = document.querySelector('.dock'), hero = document.querySelector('.hero-cta, .dq-hero-cta');
   if (!dock || !hero || !('IntersectionObserver' in window)) return;
@@ -233,7 +218,6 @@
   new IntersectionObserver(function (es) { var e = es[0]; dock.classList.toggle('is-off', e.isIntersecting || e.boundingClientRect.top > 0); }).observe(hero);
 })();
 
-/* 12-02 사장님 「3D 견적 시작 하나로 줄여」 — 본문의 3D 견적 버튼이 화면에 보이는 동안은 아래 띠의 3D 견적 칸을 감춘다(전화·카톡은 그대로) */
 (function () {
   if (!('IntersectionObserver' in window)) return;
   var isApp = function (a) { return (/^https:\/\/junghakrok-prog\.github\.io\/?$/.test(a.href) && /3D 견적/.test(a.textContent)) || /^https:\/\/junghakrok-prog\.github\.io\/\?mode=roof(&|$)/.test(a.href); };
@@ -248,7 +232,6 @@
   body.forEach(function (a) { io.observe(a); });
 })();
 
-/* 12-26 전화·카톡·메일 누름 세기. 번호·내용은 보내지 않고 「어느 쪽 어느 자리에서 무엇을 눌렀나」만 센다. 실제 주소에서만 gtag 가 있다 */
 (function () {
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
@@ -261,8 +244,6 @@
   }, true);
 })();
 
-/* 12-26 영상 칸. 처음에는 대표 그림만 두고, 누르면 그 자리에서 재생한다(전에는 영상 쪽을 끝까지 내리면 폰에서 36MB).
-   아이폰·아이패드·사파리는 나중에 만든 틀의 자동 재생을 막아 한 번에 재생되지 않는다. 그래서 화면에 0.5초 머문 영상만 미리 틀로 바꿔 한 번에 재생되게 한다. */
 (function () {
   var all = document.querySelectorAll('a.yt-lite'); if (!all.length) return;
   var ua = navigator.userAgent, apple = /iPhone|iPad|iPod/.test(ua) || (/Safari/.test(ua) && !/Chrome|Chromium|Android|Edg/.test(ua));

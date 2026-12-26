@@ -1,14 +1,11 @@
-/* 네오 공통 디자인 값 — 다섯 프로그램(판넬견적3D·네오메신저·견적판·네오팩스·대시보드)이 이 값만 쓴다.
-   사장님 2026-11-30 "네오 주황으로 통일해". 근거 = docs/디자인/디자인-헌법.md 제1조.
-   값을 바꾸려면 헌법을 먼저 고친다. 프로그램 안에서 따로 색을 적지 않는다. */
 :root{
   /* 주 행동 1개 + 선택된 것 — 앱이 이미 51곳에 쓰는 네오 주황 */
   --neo-primary:#e67e22;
   --neo-primary-hover:#cf6d16;
   --neo-primary-soft:#fdf0e3;   /* 선택된 칸 바탕 */
-  --neo-primary-ink:#b45309;    /* 흰 바탕 위 주황 '글씨'(오늘 날짜·강조어) — #e67e22 글씨는 대비 2.9 라 읽기 기준 미달, 이 값은 5.0 (메신저 요청 11-30) */
-  --neo-on-primary:#ffffff;    /* 사장님 2026-11-30 "c로 하되 … 주황색이 들어간 곳에 글자는 흰색으로" — 주황 위 글씨는 흰색 */
-  --neo-primary-deep:#d35400;   /* 주 버튼 그라데이션 끝색(짙은 주황) — 홈페이지 요청 11-30 */
+  --neo-primary-ink:#b45309;
+  --neo-on-primary:#ffffff;
+  --neo-primary-deep:#d35400;
   --neo-primary-grad:linear-gradient(135deg,#e67e22 0%,#d35400 100%); /* 주 버튼 바탕 — 아래쪽 짙은 주황이 흰 글씨 대비를 올린다(손님 앱과 같은 값) */
   --neo-on-primary-shadow:0 1px 1px rgba(120,50,0,.35); /* 흰 글씨 가독 보강(아주 옅게) */
   /* 글씨·머리띠·뼈대 — 앱 theme_color */
@@ -30,12 +27,10 @@
   /* 모양 1종씩 */
   --neo-radius:10px;
   --neo-shadow:0 1px 3px rgba(26,31,46,.08);
-  /* 글씨 3단계(최소 26px 원칙: 사장님 상시 지시 — 화면 밀도 높은 직원 PC 표는 프로그램별 근거표로 예외 기록) */
   --neo-fs-title:32px;
   --neo-fs-body:26px;
   --neo-fs-sub:26px;
 }
-/* 어두운 화면(다크 모드) — 같은 뜻, 밝기만 바꾼다 (메신저 다크 모드 요청 11-30) */
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --neo-primary:#ef8a32; --neo-primary-hover:#f59a48; --neo-primary-ink:#f5a35a; --neo-primary-soft:#3a2614; --neo-on-primary:#ffffff;

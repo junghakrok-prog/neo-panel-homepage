@@ -2,7 +2,6 @@
   --ink:#141a1f; --ink-2:#1b232a; --ink-3:#26313a;
   --paper:#f4f3ef; --card:#ffffff; --line:#e1dfd8; --line-2:#d3d0c7;
   --text:#141a1f; --muted:#5c6166; --on-dark:#eef1f3; --on-dark-muted:#a8b0b7;
-  /* 주황 계열은 공통 값(assets/neo-tokens.css = 앱 docs/디자인/neo-tokens.css 사본)에서만 — 글씨·바탕은 홈페이지에 다크 모드가 없어 이 파일 값 유지 */
   --orange:var(--neo-primary); --orange-deep:var(--neo-primary-deep); --orange-text:var(--neo-primary-ink); --action:var(--neo-primary); --action-deep:var(--neo-primary-deep);
   --blue-text:#1f4e8c; --red-text:#c62828;
   --sky:#e6f1fa; --sky-2:#f1f7fc; --ivory:#fbf8f2; --warm:#fff4e6; --tint:#f2f6f9;
@@ -590,7 +589,6 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 @media (min-width:1200px){.app-left .host img{height:200px}}
 .greet-doc.one{grid-template-columns:1fr!important;max-width:880px}
 .greet-card .name{white-space:nowrap;font-size:clamp(34px,8.4vw,60px)}
-/* 머리띠 버튼(3D 견적 시작·제품소개) — 한곳에 모음(12-02 정리, 예전 6곳). 보조 버튼 = 흰 바탕·회색 테두리 48px(8×6), 채운 주황은 화면당 1개라 여기선 안 씀 */
 .head-prod{min-height:48px;padding:0 16px;font-size:18px;font-weight:800;border-radius:var(--neo-radius);border:1.5px solid var(--line-2);color:var(--ink);background:#fff}
 .head-prod:hover{border-color:var(--ink);background:#fff}
 @media (max-width:430px){.head-prod{padding:0 8px}}
@@ -878,7 +876,6 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .foot-links a{min-height:44px}
 .jump a{min-height:46px}
 
-/* 2026-10-11 시안 — 「3D 견적」 칸 실제 앱 화면 13장 넘김(앱 홈 소개 사진과 같은 사진·같은 설명, 1.5초) */
 .intro-reel{margin-top:34px;background:#fff;border:1px solid #dde5ea;border-radius:22px;padding:24px 24px 32px}
 .reel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}
 .reel-kicker{color:var(--orange-text);font-weight:800;font-size:17px}
@@ -909,16 +906,11 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){.reel-track{scroll-behavior:auto}}
 @media (min-width:720px){.reel-track,.reel-bar{max-width:min(100%,calc((100vh - 360px)*16/9));margin-left:auto;margin-right:auto}.reel-bar{margin-top:16px}}
 
-/* 2026-10-11 — 앱 그림 속 금액이 예시임을 표시(사장님 확인) */
 .stage-app .shot-note{position:absolute;right:4%;bottom:0;z-index:2;transform:translateY(calc(100% + 6px));white-space:nowrap;font-size:17px;font-weight:700;color:#1d2328;background:rgba(255,255,255,.94);padding:3px 10px;border-radius:100px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .app-large-screen .price-note{display:block;margin-top:8px;font-size:17px;font-weight:600;color:#576c78;text-align:right}
 @media(max-width:719.98px){.stage-app .shot-note{right:3%;transform:translateY(50%);font-size:17px}}
-/* 2026-10-14 머리 메뉴 「영상」 추가 — 1024~1199px 에서 메뉴 글자가 두 줄로 꺾이지 않게 간격만 줄임 */
 .nav>li>a,.head-tel{white-space:nowrap}
 @media (min-width:1024px) and (max-width:1199.98px){.nav{margin-left:12px}.nav>li>a{padding:8px 8px}}
-/* 2026-10-14 아이콘 시안 — 사진·문구는 그대로, 아이콘은 보조로만 (사장님 10-14 「다 넣어봐」 · 「소프트3d스타일이 맘에든다」)
-   nx-soft = 소프트 3D 그림(둥근 타일) · nx-s3 = 소프트 3D 그림(투명 바탕, 3차 본 세트). 한 칸 안에서는 한 가지만 쓴다
-   2026-10-15 사장님 승인(「넣어」) 때 아이소메트릭 SVG 17종·성처럼 보이던 3D 건물 그림을 소프트 3D 로 바꿈 */
 .nx-s3{object-fit:contain}
 .nx-ico{display:block;flex:none;max-width:none}
 .nx-soft{border-radius:16px;box-shadow:0 3px 10px rgba(40,30,20,.12);object-fit:cover}
@@ -938,7 +930,6 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .cta-txt .nx-ico{grid-row:1 / span 2;width:72px;height:72px}
 @media (max-width:479.98px){.cta-txt{grid-template-columns:56px minmax(0,1fr);column-gap:12px}.cta-txt .nx-ico{width:56px;height:56px;align-self:start}.steps3 li>.nx-ico{width:42px;height:42px}.str.has-ico{grid-template-columns:56px minmax(0,1fr);gap:14px}.str.has-ico .nx-ico{width:56px;height:56px}}
 
-/* 2026-10-15 제품 설명 직후 문의 · 모바일 빠른 문의 */
 .product-cta{margin:26px 0 30px;padding:24px;border:2px solid var(--neo-primary);border-radius:18px;background:#fff9f1;box-shadow:0 6px 22px #6c39000a}
 .product-cta-label{font-size:18px;font-weight:800;color:var(--orange-text);margin-bottom:8px}
 .product-cta h2{font-size:25px;line-height:1.4;letter-spacing:-.035em}
@@ -964,43 +955,29 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .product-sticky-bar a{min-height:56px;padding:8px 4px;font-size:18px}
   .site-head.open~.product-sticky-bar{display:none}
 }
-/* 시안A 2026-11-30 홈페이지팀: 채운 주황 = 화면당 1개(도면견적 문의). 머리띠 버튼은 회색 테두리, PC 는 메뉴와 겹치는 제품소개 버튼 숨김 */
 @media (min-width:1024px){.head-prod{display:none}}
-/* F6 아래 띠: 첫 화면의 큰 버튼(.hero-cta)이 보이는 동안은 숨김 — 같은 버튼 두 번 보이지 않게, 폰 화면 확보. 큰 버튼이 없는 쪽은 늘 보임 */
 .dock{transition:transform .25s ease}
 .dock.is-off{transform:translateY(110%)}
-/* 8px 격자 + 버튼 위계 (2026-11-30 홈페이지팀 · 대원칙 제7 「판넬처럼」·헌법 제2조)
-   (첫 화면 버튼 크기는 여기 한곳. 12-02 옛 규칙 4곳 정리. 폰 글씨 18px 은 inquiry.css 43행 !important 가 정함 — inquiry.css 가 뒤에 읽혀 a.btn 으로 한 단계 높임)
-   주 버튼 56(=8×7) > 보조 48(=8×6, 엄지 터치 44 이상) · 안쪽 여백 8/16/24 · 모서리는 공통 값 --neo-radius · 아래 띠 글씨 17(홈페이지 최소 글씨) */
 :root{--head:64px}
 .home-hero .hero-cta a.btn{min-height:56px;padding-left:24px;padding-right:24px;border-radius:var(--neo-radius)}
 .home-hero .hero-cta a.btn-line{min-height:48px}
 .drawing-dock{gap:8px!important}
 @media (max-width:719.98px){.home-hero .hero-cta a.btn{padding-left:16px;padding-right:16px}}
 @media (min-width:720px){.home-hero .hero-cta .btn-primary{font-size:20px}}
-/* 가로로 든 폰(높이 500 이하): 머리띠를 따라다니게 하지 않음 — 390 높이에서 고정 띠 3개가 화면 절반을 덮었다(대원칙 제9). 할 일 버튼은 스크롤 뒤 아래 띠가 맡는다 */
 @media (max-height:500px) and (max-width:1023.98px){.site-head{position:relative}}
 @media (max-height:500px) and (max-width:1023.98px){.home-hero h1{font-size:32px;line-height:1.25}.home-hero .eyebrow{display:none}.home-hero .hero-in{padding-top:16px}}
-/* 12-02 사장님 「3D 견적 시작 하나로 줄여」: 머리띠의 3D 견적 버튼을 뺐다(늘 붙어 있어 본문·아래 띠의 같은 버튼과 화면마다 두 번 보였음). 그 자리가 비어 폰에서도 제품소개 버튼을 다시 보인다 */
-/* 글씨 기준(헌법 제4조 홈페이지 예외, 총괄 11-30): 본문 17px+ · 버튼 18px+ · 제목 24px+. 원문 속 <small> 도 17px 아래로 줄지 않게 (로고 글자는 더 구체적인 규칙이 따로 정함) */
 small{font-size:max(17px,.85em)}
-/* F7 폰 페이지 길이(대원칙 제9, 12-02): 홈 폰 390 전체 16,305px 중 세로로 쌓인 카드 묶음 2개가 3,170px(앱 기능 3장 1,481 · 도면견적 4단계 1,694).
-   폰에서만 옆으로 넘기는 줄로 바꾼다. 다음 카드가 16% 보이게 해 「옆에 더 있다」를 말 없이 알린다. 내용은 하나도 빼지 않음 · PC·태블릿은 그대로 */
 @media (max-width:719.98px){
   #app .app-details,.dq-home-sec .dq-flow{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:8px;overscroll-behavior-x:contain}
   #app .app-details::-webkit-scrollbar,.dq-home-sec .dq-flow::-webkit-scrollbar{display:none}
   #app .app-detail,.dq-home-sec .dq-step{scroll-snap-align:start}
 }
-/* 12-02 「3D 견적 시작 하나로 줄여」: 본문 3D 견적 버튼이 보이는 동안 아래 띠의 같은 칸을 감춤(site.js). 남은 칸이 띠를 나눠 씀 */
 .app-cta-in-view .dock a[href^="https://junghakrok-prog.github.io"],.app-cta-in-view .product-sticky-bar .product-cta-web{display:none}
 .app-cta-in-view .dock{grid-template-columns:1fr}
 @media (max-width:1023.98px){.app-cta-in-view .product-sticky-bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* 12-02 감사팀 누름 칸 점검: 혼자 서 있는 링크는 44px 이상(사진 설명 속 시리즈 링크·시공사례 띠 링크) */
 .cap-spec a,table.spec th a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 .case-intro-strip a{display:inline-flex;align-items:center;min-height:48px}
 
-/* F8 · 폰 홈 제품·연락처. 패널은 다음 사진이 보이는 가로 목록,
-   관련 자재는 한눈에 훑는 두 열, 연락처는 전화 → 다른 상담 수단 → 방문 순서. */
 @media (max-width:719.98px){
   .home-design #products, .home-design #contact{padding-block:24px}
 
@@ -1093,7 +1070,6 @@ small{font-size:max(17px,.85em)}
  .stage.app.home{--t:16%}
  .stage.app.home .shot-tag,.stage.app.home .shot-note{font-size:clamp(12px,3.5vw,16px);padding:3px 6px}
 }
-/* 2026-12-18 회사 메일(neo-panel@naver.com) 노출 */
 .head-mail{display:none;align-items:center;min-height:44px;padding:0 6px;font-weight:800;text-decoration:none;white-space:nowrap}
 @media (min-width:1440px){.head-mail{display:inline-flex}}
 .dq-step-body .dq-step-mail{margin-top:8px}
@@ -1118,12 +1094,10 @@ html.app-cta-in-view .dock{grid-template-columns:1fr .8fr}
   html.app-cta-in-view .product-sticky-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(44px,.65fr)}
 }
 
-/* 2026-12-18 하단 줄 4칸(도면견적 문의·전화·메일·3D) — 한 줄 유지, 긴 이름은 두 줄 허용 */
 .dock.drawing-dock{grid-template-columns:1.2fr .95fr .62fr 1fr!important;gap:6px!important}
 html.app-cta-in-view .dock.drawing-dock{grid-template-columns:1.2fr 1fr .7fr!important}
 .dock.drawing-dock a.btn{padding:6px 4px;line-height:1.3;white-space:normal;text-align:center;min-width:0}
 .dq-step-mail a,.cta-mail a,#contact .addr a[href^="mailto:"],.cl b a{white-space:nowrap}
-/* 2026-12-18 홈 새소식 줄 + 협력 시공사 모집(partner.html) — 8px 격자 · 공통 변수만 사용 */
 .home-news{background:var(--ivory);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .home-design .home-news+.home-shortcuts{border-top:0}
 .home-news-in{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:start}
@@ -1168,7 +1142,6 @@ html.app-cta-in-view .dock.drawing-dock{grid-template-columns:1.2fr 1fr .7fr!imp
   .partner-actions a.btn-primary{padding:8px 24px}
 }
 #contact .addr a[href^="mailto:"],.site-foot .biz a[href^="mailto:"],.quote-address a{display:inline-flex;align-items:center;min-height:44px}
-/* 메일 주소 복사 버튼 (12-18) */
 .mail-copy{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:52px;margin-left:6px;padding:0 12px;border:1px solid var(--line,#d6dbe0);border-radius:999px;background:#fff;color:inherit;font:inherit;font-size:15px;font-weight:700;cursor:pointer;vertical-align:middle;white-space:nowrap}
 .mail-copy:hover{border-color:currentColor}
 .mail-copy:focus-visible{outline:3px solid var(--orange,#f26a1b);outline-offset:2px}
@@ -1177,11 +1150,9 @@ html.app-cta-in-view .dock.drawing-dock{grid-template-columns:1.2fr 1fr .7fr!imp
 .site-foot .mail-copy{background:transparent;border-color:rgba(127,127,127,.45)}
 .mail-copy-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);max-width:calc(100% - 32px);padding:12px 18px;border-radius:12px;background:#1f2328;color:#fff;font-size:16px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9999;text-align:center}
 .mail-copy-toast.on{opacity:1;transform:translate(-50%,0)}
-/* 12-21 색상표 견본 크게 — 칸 가까운 정사각, 사진은 자르기만(늘리지 않음) */
 .fg.swatch .tile .ph{padding:0;min-height:140px}
 .fg.swatch .tile .ph img{object-fit:cover;inset:0}
 .fg.swatch .tile{outline:1px solid #c9d2d9;outline-offset:-1px}
-/* 12-21 사장님 「도면 옆에 실물 단면 사진 따로 붙여」 — 앱 src/assets/cores 와 같은 사진 그대로 */
 .core-real-top{display:grid;grid-template-columns:minmax(160px,260px) 1fr;gap:16px;align-items:center;margin:18px 0 8px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px}
 .core-real-top img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:10px}
 .core-real-top b{font-size:20px}
@@ -1191,7 +1162,6 @@ html.app-cta-in-view .dock.drawing-dock{grid-template-columns:1.2fr 1fr .7fr!imp
 .pd-side .fig.core-real img{width:160px;height:160px;object-fit:cover;border-radius:8px}
 .pd-side .fig.core-real img{width:160px;max-width:100%;height:auto;aspect-ratio:1/1}
 
-/* 12-26 누르면 불러오는 영상 칸 */
 .yt-lite{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#11161a}
 .vp-frame .yt-lite{position:absolute;inset:0;height:100%;aspect-ratio:auto}
 .yt-lite img{width:100%;height:100%;object-fit:cover}
@@ -1200,9 +1170,7 @@ html.app-cta-in-view .dock.drawing-dock{grid-template-columns:1.2fr 1fr .7fr!imp
 .yt-lite:focus-visible{outline:4px solid #E67E22;outline-offset:-4px}
 .yt-frame{display:block;width:100%;aspect-ratio:16/9;border:0}
 .dq-mail{margin:4px 0 0;font-weight:700}
-/* 2026-12-26 지붕강판 쪽 앱 단추 「지붕 자재비 바로 보기」 — 아래 줄에서는 두 줄로 */
 .product-sticky-bar a.product-cta-web[href*="mode=roof"]{white-space:normal;word-break:keep-all;line-height:1.3}
-/* 12-26 화면 밀림 막기: 띠 자리(높이는 띠와 같은 값), 검색 결과 줄, 폰의 위치 줄 */
 :root{--a2hs-h:94px}
 @media (max-width:600px),(max-height:500px){:root{--a2hs-h:56px}}
 html.a2hs-on body:not(.quote-page)::before{content:"";display:block;height:var(--a2hs-h);background:#172631}
