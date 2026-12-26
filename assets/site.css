@@ -1202,3 +1202,21 @@ html.app-cta-in-view .dock.drawing-dock{grid-template-columns:1.2fr 1fr .7fr!imp
 .dq-mail{margin:4px 0 0;font-weight:700}
 /* 2026-12-26 지붕강판 쪽 앱 단추 「지붕 자재비 바로 보기」 — 아래 줄에서는 두 줄로 */
 .product-sticky-bar a.product-cta-web[href*="mode=roof"]{white-space:normal;word-break:keep-all;line-height:1.3}
+/* 12-26 화면 밀림 막기: 띠 자리(높이는 띠와 같은 값), 검색 결과 줄, 폰의 위치 줄 */
+:root{--a2hs-h:94px}
+@media (max-width:600px),(max-height:500px){:root{--a2hs-h:56px}}
+html.a2hs-on body:not(.quote-page)::before{content:"";display:block;height:var(--a2hs-h);background:#172631}
+html.js .product-finder[hidden]{display:block}      /* 스크립트가 켜진 손님에게는 처음부터 자리를 잡는다 */
+.product-search-status{min-height:1.7em}
+@media (max-width:600px){
+  .crumbs ol{flex-wrap:nowrap}
+  .crumbs li{flex:none}
+  .crumbs li:last-child{flex:0 1 auto;min-width:0}
+  .crumbs li:last-child>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+/* 도면 문의 메일 칸 안에 복사 단추 */
+.cl-copy{position:relative}
+.cl-copy .cl{padding-right:80px}
+@media (min-width:375px){.cl-copy .addr-1{white-space:nowrap}}
+.cl-copy .cl .go{display:none}
+.cl-copy .mail-copy{position:absolute;right:14px;top:50%;transform:translateY(-50%);margin:0}

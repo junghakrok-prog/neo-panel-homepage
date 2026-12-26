@@ -147,6 +147,7 @@ table.spec.fd-spec tbody th{width:26%;min-width:92px}
 .dq-app-bar{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 24px;display:grid;gap:16px;align-items:center}
 @media (min-width:960px){.dq-app-bar{grid-template-columns:1fr auto}}
 .dq-app-bar b{display:block;font-size:19px;font-weight:800;color:var(--ink)}
+.dq-app-bar .store b{font-size:18px;color:#fff}
 .dq-app-bar p{margin-top:4px;font-size:17px;color:#4a5056}
 .dq-app-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 @media (max-width:380px){

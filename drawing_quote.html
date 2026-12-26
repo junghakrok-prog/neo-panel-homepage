@@ -24,7 +24,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;display=swap">
 <link rel="stylesheet" href="assets/neo-tokens.css?v=20261130">
-<link rel="stylesheet" href="assets/site.css?v=20261226">
+<script>/* 맨 위 「추가」 띠 자리를 첫 그림 전에 잡는다. 조건은 assets/site.js 띠와 같아야 한다 */
+(function(d){d.classList.add('js');try{if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone)return;var t=0;try{t=+localStorage.getItem('np-a2hs-hide')||0;}catch(e){}if(t&&Date.now()-t<2592e6)return;d.classList.add('a2hs-on');}catch(e){}})(document.documentElement);</script>
+<link rel="stylesheet" href="assets/site.css?v=20261227">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.neo-panel.com/"}, {"@type": "ListItem", "position": 2, "name": "도면견적 서비스"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "㈜네오판넬 도면견적 · 3D 시공 순서 검수 서비스", "provider": {"@type": "Organization", "name": "㈜네오판넬", "telephone": "+82-41-548-0484"}, "description": "DWG·PDF 도면만 보내 주시면 판넬·부자재 상세 견적서와 3D 시공 순서 검수 영상, 완성 조감도까지 지원합니다. 시공업체·건축주 누구나 회원가입 없이 보내실 수 있습니다. 전화 041-548-0484.", "url": "https://www.neo-panel.com/drawing_quote"}</script>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -56,7 +58,7 @@
 </script>
 <link rel="stylesheet" href="assets/inquiry.css?v=20261202">
 <link rel="stylesheet" href="assets/door-menu.css">
-<link rel="stylesheet" href="assets/door-drawing.css">
+<link rel="stylesheet" href="assets/door-drawing.css?v=20261227">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -238,7 +240,7 @@
         <a class="cl" href="https://open.kakao.com/o/pJBdCQgi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3c1e1e" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg><div><b>카카오톡 오픈채팅 상담</b><span>도면 · 현장 사진 보내며 간편 상담</span></div><span class="go">→</span></a>
         <a class="cl" href="mailto:neo-panel@naver.com?subject=%EB%8F%84%EB%A9%B4%EA%B2%AC%EC%A0%81%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          <div><b>이메일 neo-panel@naver.com</b><span>용량이 큰 DWG · PDF 도면 묶음 발송</span></div><span class="go">→</span>
+          <div><b>이메일 <bdi class="addr-1">neo-panel@naver.com</bdi></b><span>용량이 큰 DWG · PDF 도면 묶음 발송</span></div><span class="go">→</span>
         </a>
         <div class="cl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg><div><b>팩스 041-548-0485</b><span>도면 · 창호일람표 · 발주 자료 팩스 접수</span></div></div>
       </div>
@@ -300,8 +302,8 @@ EMAIL: <a href="mailto:neo-panel@naver.com">neo-panel@naver.com</a>
   <a class="btn btn-line" href="mailto:neo-panel@naver.com" aria-label="메일 보내기 neo-panel@naver.com">메일</a>
   <a class="btn btn-line" href="https://junghakrok-prog.github.io/" target="_blank" rel="noopener">3D 견적 시작</a>
 </div>
-<script src="assets/site.js?v=20261226c" defer></script>
+<script src="assets/site.js?v=20261227" defer></script>
 <script src="assets/inquiry.js?v=20261107.1" defer></script>
-<script src="assets/mail-copy.js?v=20261218" defer></script>
+<script src="assets/mail-copy.js?v=20261227" defer></script>
 </body>
 </html>

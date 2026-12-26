@@ -153,7 +153,7 @@
   var deferred = null;
   var css = document.createElement('style');
   css.textContent = '.a2hs{background:#172631;color:#fff;font-size:16px;line-height:1.4}' +
-    '.a2hs .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}' +
+    '.a2hs .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;box-sizing:border-box;min-height:var(--a2hs-h)}' +
     '.a2hs .ic{width:36px;height:36px;border-radius:9px;flex:none}' +
     '.a2hs .tx{flex:1;min-width:0;color:#fff}.a2hs .tx b{display:block;font-size:17px;color:#fff !important}.a2hs .tx span{display:block;font-size:17px;color:#dfe6ec !important}.a2hs .tip{color:#fff}' +
     '.a2hs .go{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);border-radius:10px;padding:0 18px;min-height:48px;font-size:18px;font-weight:800;cursor:pointer;white-space:nowrap}' +
@@ -170,6 +170,7 @@
     '<button type="button" class="go">' + '추가하기' + '</button>' +
     '<button type="button" class="x" aria-label="닫기">×</button></div><div class="tip" hidden></div>';
   document.body.insertBefore(bar, document.body.firstChild);
+  document.documentElement.classList.remove('a2hs-on');   /* 머리 글에서 잡아 둔 자리를 띠로 바꾼다 */
   var tip = bar.querySelector('.tip');
   function show(h) { tip.innerHTML = h; tip.hidden = false; }
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; if (/[?&]a2hs=1/.test(location.search)) show('<b>「추가하기」</b>를 누르시면 바로 홈 화면에 설치됩니다.'); });

@@ -23,6 +23,10 @@
     b.type = 'button'; b.className = 'mail-copy'; b.textContent = a.classList.contains('btn') ? '메일 주소 복사' : '복사';
     b.setAttribute('aria-label', '메일 주소 복사 ' + ADDR);
     b.addEventListener('click', function () { copy(b); });
+    if (a.classList.contains('cl')) {                      /* 칸 전체가 메일 단추면 그 칸 안에 넣는다 */
+      var box = document.createElement('div'); box.className = 'cl-copy';
+      a.parentNode.insertBefore(box, a); box.appendChild(a);
+    }
     a.insertAdjacentElement('afterend', b);
   });
 })();
