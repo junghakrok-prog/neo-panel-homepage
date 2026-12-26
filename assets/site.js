@@ -235,7 +235,7 @@
 /* 12-02 사장님 「3D 견적 시작 하나로 줄여」 — 본문의 3D 견적 버튼이 화면에 보이는 동안은 아래 띠의 3D 견적 칸을 감춘다(전화·카톡은 그대로) */
 (function () {
   if (!('IntersectionObserver' in window)) return;
-  var isApp = function (a) { return /^https:\/\/junghakrok-prog\.github\.io\/?$/.test(a.href) && /3D 견적/.test(a.textContent); };
+  var isApp = function (a) { return (/^https:\/\/junghakrok-prog\.github\.io\/?$/.test(a.href) && /3D 견적/.test(a.textContent)) || /^https:\/\/junghakrok-prog\.github\.io\/\?mode=roof(&|$)/.test(a.href); };
   var bars = '.dock, .product-sticky-bar';
   var body = [].filter.call(document.querySelectorAll('a'), function (a) { return isApp(a) && !a.closest(bars + ', .site-head'); });
   if (!body.length) return;

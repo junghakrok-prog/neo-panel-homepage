@@ -1200,3 +1200,5 @@ html.app-cta-in-view .dock.drawing-dock{grid-template-columns:1.2fr 1fr .7fr!imp
 .yt-lite:focus-visible{outline:4px solid #E67E22;outline-offset:-4px}
 .yt-frame{display:block;width:100%;aspect-ratio:16/9;border:0}
 .dq-mail{margin:4px 0 0;font-weight:700}
+/* 2026-12-26 지붕강판 쪽 앱 단추 「지붕 자재비 바로 보기」 — 아래 줄에서는 두 줄로 */
+.product-sticky-bar a.product-cta-web[href*="mode=roof"]{white-space:normal;word-break:keep-all;line-height:1.3}
