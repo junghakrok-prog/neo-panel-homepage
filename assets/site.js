@@ -246,3 +246,31 @@
   });
   body.forEach(function (a) { io.observe(a); });
 })();
+
+/* 12-26 전화·카톡·메일 누름 세기. 번호·내용은 보내지 않고 「어느 쪽 어느 자리에서 무엇을 눌렀나」만 센다. 실제 주소에서만 gtag 가 있다 */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || typeof window.gtag !== 'function') return;
+    var h = a.getAttribute('href'), via = /^tel:/.test(h) ? 'tel' : /^mailto:/.test(h) ? 'mail' : /open\.kakao\.com/.test(h) ? 'kakao' : '';
+    if (!via) return;
+    var box = a.closest('dialog,.product-sticky-bar,.dock,.site-head,footer,section'), page = location.pathname.replace(/^\/|\.html$/g, '') || 'home';
+    var where = page + '|' + (box ? (box.id || String(box.className).split(' ')[0] || box.tagName.toLowerCase()) : 'body');
+    window.gtag('event', 'contact_click', { via: via, where: where.slice(0, 90), transport_type: 'beacon' });
+  }, true);
+})();
+
+/* 12-26 영상은 누른 것만 유튜브에서 불러온다(전에는 영상 쪽을 끝까지 내리면 폰에서 36MB). 스크립트가 꺼져 있으면 유튜브로 간다 */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.yt-lite');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?rel=0&autoplay=1&playsinline=1';
+    f.title = a.getAttribute('aria-label').replace(/ 재생$/, ''); f.className = 'yt-frame';
+    f.allow = 'autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.referrerPolicy = 'strict-origin-when-cross-origin'; f.allowFullscreen = true;
+    a.replaceWith(f); f.focus();
+  });
+})();
